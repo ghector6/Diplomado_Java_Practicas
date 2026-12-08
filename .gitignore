@@ -1,0 +1,36 @@
+# ===== Compilación de Java =====
+out/
+*.class
+*.log
+hs_err_pid*
+
+# ===== Maven y Gradle (módulos 2 a 9) =====
+target/
+build/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== IntelliJ IDEA =====
+# Se versionan .iml, misc.xml y modules.xml para abrir cada proyecto directamente;
+# se excluye la configuración personal de cada equipo.
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/tasks.xml
+.idea/dictionaries/
+.idea/material_theme_project_new.xml
+*.iws
+
+# ===== Otros editores =====
+.vscode/
+.settings/
+.project
+.classpath
+
+# ===== Configuración local y secretos (Spring, bases de datos) =====
+.env
+application-local.properties
+application-local.yml
+
+# ===== macOS =====
+.DS_Store
