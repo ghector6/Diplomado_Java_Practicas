@@ -11,6 +11,8 @@ build/
 !gradle/wrapper/gradle-wrapper.jar
 
 # ===== IntelliJ IDEA =====
+# La raíz no es un proyecto: se abre cada carpeta de práctica por separado.
+/.idea/
 # Se versionan .iml, misc.xml y modules.xml para abrir cada proyecto directamente;
 # se excluye la configuración personal de cada equipo.
 .idea/workspace.xml
