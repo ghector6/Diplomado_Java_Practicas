@@ -6,7 +6,7 @@ public class PruebaLibros {
         System.out.println("Libro default = " + libroDefault);
         Libro libroSoloTitulo = new Libro("Inside the Machine");
         System.out.println("Libro soloTitulo = " + libroSoloTitulo);
-        Libro libroTresAtributos = new Libro("Modern Operating Systems", "Anrew Tannenbaum", 600);
+        Libro libroTresAtributos = new Libro("Modern Operating Systems", "Andrew Tanenbaum", 600);
         System.out.println("Libro TresAtributos = " + libroTresAtributos);
         System.out.println(Libro.getTotalLibros());
 

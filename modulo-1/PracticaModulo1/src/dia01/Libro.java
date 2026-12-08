@@ -8,10 +8,10 @@ public class Libro {
     private static int totalLibros = 0;
 
     public Libro(){
-        setTitulo("");
-        setAutor("");
+        setTitulo("Sin Titulo");
+        setAutor("Anónimo");
         setPaginas(0);
-        setDisponible(false);
+        setDisponible(true);
         totalLibros++;
     }
     public Libro(String titulo){
@@ -19,8 +19,7 @@ public class Libro {
         setTitulo(titulo);
     }
     public Libro(String titulo, String autor,  int paginas){
-        this();
-        setTitulo(titulo);
+        this(titulo);
         setAutor(autor);
         setPaginas(paginas);
     }
