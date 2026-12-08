@@ -48,8 +48,8 @@ public class Producto {
     }
 
     public void setExistencias(int existencias) {
-        if (existencias <= 0) {
-            throw new IllegalArgumentException("Existencia negativo");
+        if (existencias < 0) {
+            throw new IllegalArgumentException("Existencias no pueden ser negativas");
         }
         this.existencias = existencias;
     }
@@ -59,7 +59,7 @@ public class Producto {
             throw new IllegalArgumentException("Existencias insuficientes");
         }
         if(cantidad <= 0){
-            throw new IllegalArgumentException("Solo ventas de numeros mayores que 0");
+            throw new IllegalArgumentException("Solo ventas de números mayores que 0");
         }
         int existenciaActual = getExistencias() - cantidad;
         setExistencias(existenciaActual);
@@ -70,7 +70,7 @@ public class Producto {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Producto producto = (Producto) o;
-        return getCodigo() == producto.getCodigo();
+        return Objects.equals(getCodigo(), producto.getCodigo());
     }
 
     @Override
