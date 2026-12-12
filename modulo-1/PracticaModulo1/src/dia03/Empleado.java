@@ -16,7 +16,7 @@ public class Empleado {
     };
     public double calcularSueldo(int horasExtra){
         double  precioHoraExtra= 150.00;
-        return getSueldoBase() + (horasExtra * precioHoraExtra);
+        return calcularSueldo() + (horasExtra * precioHoraExtra);
     };
 
     //Getters and Setters

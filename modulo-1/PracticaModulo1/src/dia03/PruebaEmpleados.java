@@ -4,13 +4,13 @@ public class PruebaEmpleados {
     public static void main(String[] args) {
         Empleado empleado1 = new Empleado("Ana", 15000);
         System.out.println(empleado1);
-        Gerente gerente = new Gerente("Luis",30000, 5000);
+        Gerente gerente = new Gerente("Luis",25000, 5000);
         System.out.println(gerente);
-        Becario becario = new Becario("Sofia");
+        Becario becario = new Becario("Sofía");
         System.out.println(becario);
         System.out.println("Ana con 2 horas extra: " + empleado1.calcularSueldo(2));
         System.out.println("Luis con 2 horas extra: " + gerente.calcularSueldo(2));
-        System.out.println("Sofia con 2 horas extra: " + becario.calcularSueldo(2));
+        System.out.println("Sofía con 2 horas extra: " + becario.calcularSueldo(2));
 
 
 

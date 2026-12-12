@@ -8,6 +8,6 @@ public class Becario extends Empleado{
 
     @Override
     public double calcularSueldo(int horasExtra){
-        return getSueldoBase();
+        return calcularSueldo();
     }
 }
