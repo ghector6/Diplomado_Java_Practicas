@@ -9,16 +9,22 @@ public class Rectangulo extends Figura implements IEscalable {
         this.base = base;
         this.altura = altura;
     }
+    @Override
     public  double area(){
         return base*altura;
     }
+
+    @Override
     public double perimetro(){
         return 2*(base+altura);
     }
+    @Override
     public void escalar(double factor){
         if(factorValido(factor)){
             base = base*factor;
             altura = altura*factor;
+        }else {
+            throw new IllegalArgumentException("Factor fuera de rango: " + factor);
         }
     }
 

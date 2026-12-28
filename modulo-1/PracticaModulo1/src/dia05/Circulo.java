@@ -4,13 +4,13 @@ public class Circulo extends Figura{
     private double radio;
 
     public Circulo(double radio){
-        super("Circulo");
+        super("Círculo");
         this.radio = radio;
     }
 
     @Override
     public double area() {
-        return Math.PI * Math.sqrt(radio);
+        return Math.PI * radio*radio;
     }
     @Override
     public double perimetro() {
