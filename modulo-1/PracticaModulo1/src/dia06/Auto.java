@@ -9,9 +9,5 @@ public class Auto extends Vehiculo {
     public double tarifaPorHora() {
         return 25;
     }
-    @Override
-    public String toString() {
-        return super.toString() + ", " +
-                 "tarifa=" +tarifaPorHora() + "}";
-    }
+
 }

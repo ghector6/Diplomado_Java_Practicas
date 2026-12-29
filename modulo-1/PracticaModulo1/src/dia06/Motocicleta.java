@@ -9,9 +9,5 @@ public final class Motocicleta extends Vehiculo {
     public double tarifaPorHora() {
         return 10;
     }
-    @Override
-    public String toString() {
-        return super.toString() + ", " +
-                tarifaPorHora() + "}";
-    }
+
 }
