@@ -11,7 +11,7 @@ public class Estacionamiento {
         }
         try{
             System.out.println(v1.calcularTotal(0));
-        }catch(Exception e){
+        }catch(IllegalArgumentException e){
             System.out.println("Error: "+e.getMessage());
         }
     }

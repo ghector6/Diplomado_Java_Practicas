@@ -17,7 +17,7 @@ public abstract class Vehiculo implements ICobrable {
     public String toString() {
         return "Vehiculo{" +
                 "placa='" + placa + '\'' +
-                ", tarifa " + this.tarifaPorHora() +
+                ", tarifa=" + this.tarifaPorHora() +
                 '}';
     }
 }
