@@ -6,7 +6,7 @@ public class PruebaExcepciones {
         int[] datos = {10, 20, 30};
         int[] indices = {1, 2, 7};
         int[] divisores = {5, 0, 2};
-        for(int i = 0; i < datos.length; i++){
+        for(int i = 0; i < indices.length; i++){
             try{
                 int elemento = Calculadora.elementoEn(datos, indices[i]);
                 int resultado = Calculadora.dividir(elemento, divisores[i]);
@@ -15,7 +15,7 @@ public class PruebaExcepciones {
             }catch(ArithmeticException e){
                 System.out.println("Error aritmético: "+e.getMessage());
             }catch(ArrayIndexOutOfBoundsException e){
-                System.out.println("Índice inválido "+ indices[i]);
+                System.out.println("Índice inválido: "+ indices[i]);
             }finally{
                 System.out.println("Fin del caso " + (i +1)  );
             }
