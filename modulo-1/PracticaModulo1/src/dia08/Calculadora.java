@@ -14,7 +14,7 @@ public class Calculadora {
         if(edad < 0){
             throw new IllegalArgumentException("La edad no puede ser negativa: " + edad);
         }
-        System.out.println("La edad es valida: " + edad);
+        System.out.println("Edad válida: " + edad);
 
     }
 }
