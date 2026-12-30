@@ -18,7 +18,7 @@ public class CalculadoraTest {
 
     @Test
     void excepcionDividirEntreCero() {
-        Exception exception = assertThrows(ArithmeticException.class, () ->
+        assertThrows(ArithmeticException.class, () ->
                 Calculadora.dividir(1, 0));
     }
 
@@ -28,7 +28,17 @@ public class CalculadoraTest {
     }
     @Test
     void excepcionDeIndiceElementoEn(){
-        Exception e = assertThrows(ArrayIndexOutOfBoundsException.class, () ->
+        assertThrows(ArrayIndexOutOfBoundsException.class, () ->
                 Calculadora.elementoEn( arr , 7));
+    }
+    @Test
+    void excepcionIlegalEnEdad(){
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->
+                Calculadora.validarEdad(-3));
+        assertEquals("La edad no puede ser negativa: -3", e.getMessage());
+    }
+    @Test
+    void validarEdadNoLanzaExcepcion(){
+        assertDoesNotThrow(() -> Calculadora.validarEdad(20));
     }
 }

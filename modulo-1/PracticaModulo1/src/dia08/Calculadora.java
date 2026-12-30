@@ -9,4 +9,12 @@ public class Calculadora {
     public static int elementoEn(int[] lista, int indice){
         return lista[indice];
     }
+
+    public static void validarEdad(int edad){
+        if(edad < 0){
+            throw new IllegalArgumentException("La edad no puede ser negativa: " + edad);
+        }
+        System.out.println("La edad es valida: " + edad);
+
+    }
 }
