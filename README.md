@@ -10,14 +10,14 @@ Los apuntes teóricos de cada clase están en el repositorio [Diplomado_Java](ht
 |---|---|
 | [`modulo-1/Parte1`](modulo-1/Parte1) | Fundamentos: variables, operadores, entrada de datos, ciclos, métodos, sobrecarga, recursividad, arreglos, clases, constructores y encapsulamiento. |
 | [`modulo-1/Parte2`](modulo-1/Parte2) | POO: herencia, polimorfismo, clases abstractas, interfaces, `final`, excepciones, enumeraciones, paquetes, genéricos, lambdas y `ArrayList`. |
-| [`modulo-1/PracticaModulo1`](modulo-1/PracticaModulo1) | Ejercicios del plan de repaso de 2 semanas del Módulo 1, organizados por día. |
+| [`modulo-1/PracticaModulo1`](modulo-1/PracticaModulo1) | Ejercicios del plan de repaso de 2 semanas del Módulo 1, organizados por día. Desde el día 8 incluye pruebas con JUnit 5 (carpeta `test/`). |
 
 ## Módulos del diplomado
 
 | Módulo | Tema | Estado |
 |:---:|---|:---:|
-| 1 | Programación Orientada a Objetos | En curso |
-| 2 | Manejo de Bases de Datos con Java | Pendiente |
+| 1 | Programación Orientada a Objetos | Terminado |
+| 2 | Manejo de Bases de Datos con Java | Inicia el 8 de enero de 2027 |
 | 3 | Persistencia con Hibernate | Pendiente |
 | 4 | Aplicaciones Empresariales con Jakarta EE | Pendiente |
 | 5 | Introducción a Spring Framework | Pendiente |
@@ -33,6 +33,7 @@ Cada carpeta de práctica es un proyecto independiente de IntelliJ IDEA (JDK 17;
 1. En IntelliJ IDEA: *File → Open*.
 2. Selecciona la carpeta del proyecto (por ejemplo, `modulo-1/Parte2`), **no** la raíz del repositorio.
 3. Ejecuta cualquier clase con `main()` desde el triángulo verde junto a su nombre.
+4. En `PracticaModulo1`, ejecuta las pruebas con clic derecho sobre `test/` → *Run 'All Tests'*. JUnit 5.14.5 está configurado como biblioteca del proyecto, e IntelliJ lo descarga desde Maven Central al abrirlo.
 
 ## Flujo de trabajo
 
