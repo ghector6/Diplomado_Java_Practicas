@@ -18,8 +18,8 @@ public class EstadoPedidoTest {
     @DisplayName("Comprueba PREPARANDO , su descripción y estimado")
     public void compruebaPreparando() {
         assertAll(
-                () -> assertEquals("En preparación", EstadoPedido.PREPARADO.getDescripcion()),
-                () -> assertEquals(2, EstadoPedido.PREPARADO.getDiasEstimados())
+                () -> assertEquals("En preparación", EstadoPedido.PREPARANDO.getDescripcion()),
+                () -> assertEquals(2, EstadoPedido.PREPARANDO.getDiasEstimados())
         );
     }
     @Test
