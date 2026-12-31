@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class CuentaTest {
     private Cuenta cuenta;
     @BeforeEach
-    public void setUp(){
+    protected void setUp(){
         cuenta = new Cuenta("Ana", 1000.0);
     }
     @Test
