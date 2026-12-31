@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CuentaTest {
     private Cuenta cuenta;
@@ -21,5 +22,13 @@ public class CuentaTest {
     void revisaDepositoReflejado() {
         cuenta.depositar(500);
         assertEquals(1500.0,cuenta.getSaldo());
+    }
+    @Test
+    @DisplayName("Depositar 0 lanza excepción de monto inválido")
+    void depositarCeroGeneraExcepcion() {
+        MontoInvalidoExcepcion e  =  assertThrows(MontoInvalidoExcepcion.class, () ->
+                cuenta.depositar(0));
+        assertEquals("El depósito debe ser mayor que cero",  e.getMessage());
+
     }
 }

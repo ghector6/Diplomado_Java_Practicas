@@ -9,6 +9,9 @@ public class Cuenta {
     }
 
     public void depositar(double monto){
+        if(monto <= 0){
+            throw new MontoInvalidoExcepcion("El depósito debe ser mayor que cero");
+        }
         saldo = saldo + monto;
     }
 
