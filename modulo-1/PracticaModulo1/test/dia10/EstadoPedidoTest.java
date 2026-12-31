@@ -2,17 +2,19 @@ package dia10;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.params.provider.EnumSource.Mode.EXCLUDE;
 
 public class EstadoPedidoTest {
     @Test
     @DisplayName("Comprueba RECIBIDO, su descripción y estimado")
     public void compruebaRecibido() {
-       assertAll(
-               () -> assertEquals("Pedido recibido", EstadoPedido.RECIBIDO.getDescripcion()),
-               () -> assertEquals(1, EstadoPedido.RECIBIDO.getDiasEstimados())
-       );
+        assertAll(
+                () -> assertEquals("Pedido recibido", EstadoPedido.RECIBIDO.getDescripcion()),
+                () -> assertEquals(1, EstadoPedido.RECIBIDO.getDiasEstimados())
+        );
     }
     @Test
     @DisplayName("Comprueba PREPARANDO , su descripción y estimado")
@@ -46,19 +48,16 @@ public class EstadoPedidoTest {
                 () -> assertEquals(0, EstadoPedido.CANCELADO.getDiasEstimados())
         );
     }
-    @Test
-    @DisplayName("Evalua esFinal en ENTREGADO sea true")
-    public void esFinalEntregado() {
-        assertTrue(EstadoPedido.ENTREGADO.esFinal());
+    @ParameterizedTest(name = "{index}: {0} es un estado final")
+    @DisplayName("Comprueba que los estados enviados son finales")
+    @EnumSource(names = {"ENTREGADO", "CANCELADO"})
+    public void estadosFinalesTrue(EstadoPedido estado) {
+        assertTrue(estado.esFinal());
     }
-    @Test
-    @DisplayName("Evalua esFinal en CANCELADO sea true")
-    public void esFinalCancelado() {
-        assertTrue(EstadoPedido.CANCELADO.esFinal());
-    }
-    @Test
-    @DisplayName("Evalua esFinal en ENVIADO sea false")
-    public void esFinalEnviado() {
-        assertFalse(EstadoPedido.ENVIADO.esFinal());
+    @ParameterizedTest(name = "{index}: {0} no es un estado final")
+    @DisplayName("Comprueba que los estados enviados no son finales")
+    @EnumSource(mode = EXCLUDE, names = {"ENTREGADO", "CANCELADO"})
+    public void estadosNoFinalesFalse(EstadoPedido estado) {
+        assertFalse(estado.esFinal());
     }
 }
