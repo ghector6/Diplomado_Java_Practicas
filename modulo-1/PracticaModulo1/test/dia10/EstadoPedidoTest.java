@@ -1,0 +1,49 @@
+package dia10;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class EstadoPedidoTest {
+    @Test
+    @DisplayName("Comprueba RECIBIDO, su descripción y estimado")
+    public void compruebaRecibido() {
+       assertAll(
+               () -> assertEquals("Pedido recibido", EstadoPedido.RECIBIDO.getDescripcion()),
+               () -> assertEquals(1, EstadoPedido.RECIBIDO.getDiasEstimados())
+       );
+    }
+    @Test
+    @DisplayName("Comprueba PREPARANDO , su descripción y estimado")
+    public void compruebaPreparando() {
+        assertAll(
+                () -> assertEquals("En preparación", EstadoPedido.PREPARADO.getDescripcion()),
+                () -> assertEquals(2, EstadoPedido.PREPARADO.getDiasEstimados())
+        );
+    }
+    @Test
+    @DisplayName("Comprueba ENVIADO , su descripción y estimado")
+    public void compruebaEnviado() {
+        assertAll(
+                () -> assertEquals("En camino", EstadoPedido.ENVIADO.getDescripcion()),
+                () -> assertEquals(3, EstadoPedido.ENVIADO.getDiasEstimados())
+        );
+    }
+    @Test
+    @DisplayName("Comprueba ENTREGADO , su descripción y estimado")
+    public void compruebaEntregado() {
+        assertAll(
+                () -> assertEquals("Entregado al cliente", EstadoPedido.ENTREGADO.getDescripcion()),
+                () -> assertEquals(0, EstadoPedido.ENTREGADO.getDiasEstimados())
+        );
+    }
+    @Test
+    @DisplayName("Comprueba CANCELADO , su descripción y estimado")
+    public void compruebaCancelado() {
+        assertAll(
+                () -> assertEquals("Pedido cancelado", EstadoPedido.CANCELADO.getDescripcion()),
+                () -> assertEquals(0, EstadoPedido.CANCELADO.getDiasEstimados())
+        );
+    }
+}
