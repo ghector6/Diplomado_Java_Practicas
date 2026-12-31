@@ -2,8 +2,8 @@ package dia10;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class EstadoPedidoTest {
     @Test
@@ -45,5 +45,20 @@ public class EstadoPedidoTest {
                 () -> assertEquals("Pedido cancelado", EstadoPedido.CANCELADO.getDescripcion()),
                 () -> assertEquals(0, EstadoPedido.CANCELADO.getDiasEstimados())
         );
+    }
+    @Test
+    @DisplayName("Evalua esFinal en ENTREGADO sea true")
+    public void esFinalEntregado() {
+        assertTrue(EstadoPedido.ENTREGADO.esFinal());
+    }
+    @Test
+    @DisplayName("Evalua esFinal en CANCELADO sea true")
+    public void esFinalCancelado() {
+        assertTrue(EstadoPedido.CANCELADO.esFinal());
+    }
+    @Test
+    @DisplayName("Evalua esFinal en ENVIADO sea false")
+    public void esFinalEnviado() {
+        assertFalse(EstadoPedido.ENVIADO.esFinal());
     }
 }
