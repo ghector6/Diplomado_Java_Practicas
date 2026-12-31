@@ -8,6 +8,10 @@ public class Cuenta {
         this.saldo = saldo;
     }
 
+    public void depositar(double monto){
+        saldo = saldo + monto;
+    }
+
     public String getTitular() {
         return titular;
     }
