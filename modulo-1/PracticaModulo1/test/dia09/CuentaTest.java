@@ -29,6 +29,12 @@ public class CuentaTest {
         MontoInvalidoExcepcion e  =  assertThrows(MontoInvalidoExcepcion.class, () ->
                 cuenta.depositar(0));
         assertEquals("El depósito debe ser mayor que cero",  e.getMessage());
-
     }
+    @Test
+    @DisplayName("Corrobora que retiro decremente el monto 1000 - 300 = 700")
+    void retiraMontoMenorASaldo() throws SaldoInsuficienteExcepcion {
+        cuenta.retirar(300);
+        assertEquals(700.0,cuenta.getSaldo());
+    }
+
 }
