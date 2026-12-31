@@ -15,10 +15,11 @@ public class Cuenta {
         saldo = saldo + monto;
     }
     public void retirar(double monto) throws SaldoInsuficienteExcepcion{
+        if(monto > saldo){
+            throw new SaldoInsuficienteExcepcion("Saldo insuficiente: disponible " + saldo + ", solicitado " + monto);
+        }
         saldo -= monto;
     }
-
-
     public String getTitular() {
         return titular;
     }

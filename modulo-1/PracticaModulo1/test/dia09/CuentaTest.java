@@ -36,5 +36,13 @@ public class CuentaTest {
         cuenta.retirar(300);
         assertEquals(700.0,cuenta.getSaldo());
     }
+    @Test
+    @DisplayName("Comprueba la Excepcion SaldoInsuficiente se lance y revisa su mensaje")
+    void retirarMontoMayorASaldoLanzaExcepcion() {
+        SaldoInsuficienteExcepcion e = assertThrows(SaldoInsuficienteExcepcion.class, () ->
+                cuenta.retirar(5000));
+        assertEquals("Saldo insuficiente: disponible 1000.0, solicitado 5000.0",
+                e.getMessage());
+    }
 
 }
