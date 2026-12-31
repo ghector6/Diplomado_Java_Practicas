@@ -12,6 +12,9 @@ public enum EstadoPedido {
         this.descripcion = descripcion;
         this.diasEstimados = diasEstimados;
     }
+    public boolean esFinal() {
+        return ENTREGADO == this || CANCELADO == this;
+    }
 
     public String getDescripcion() {
         return descripcion;
