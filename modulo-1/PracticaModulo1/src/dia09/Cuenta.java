@@ -14,9 +14,12 @@ public class Cuenta {
         }
         saldo = saldo + monto;
     }
-    public void retirar(double monto) throws SaldoInsuficienteExcepcion{
+    public void retirar(double monto) throws SaldoInsuficienteExcepcion, MontoInvalidoExcepcion {
         if(monto > saldo){
             throw new SaldoInsuficienteExcepcion("Saldo insuficiente: disponible " + saldo + ", solicitado " + monto);
+        }
+        else if(monto <= 0){
+           throw new MontoInvalidoExcepcion("El retiro debe ser mayor que cero");
         }
         saldo -= monto;
     }

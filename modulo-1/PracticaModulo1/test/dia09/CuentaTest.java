@@ -3,8 +3,8 @@ package dia09;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CuentaTest {
     private Cuenta cuenta;
@@ -43,6 +43,15 @@ public class CuentaTest {
                 cuenta.retirar(5000));
         assertEquals("Saldo insuficiente: disponible 1000.0, solicitado 5000.0",
                 e.getMessage());
+    }
+    @Test
+    @DisplayName("al retirar -10 de una cuenta con 1000, comprueba saldo intacto y excepción lanzada")
+    void retirarMontoNegativoASaldoLanzaExcepcion() {
+        assertAll(
+                () -> assertThrows(MontoInvalidoExcepcion.class, () ->
+                        cuenta.retirar(-10)),
+                () -> assertEquals(1000.0, cuenta.getSaldo() )
+        );
     }
 
 }
