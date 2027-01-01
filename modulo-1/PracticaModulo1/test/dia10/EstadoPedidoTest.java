@@ -49,13 +49,13 @@ public class EstadoPedidoTest {
         );
     }
     @ParameterizedTest(name = "{index}: {0} es un estado final")
-    @DisplayName("Comprueba que los estados enviados son finales")
+    @DisplayName("Comprueba que los estados sean finales")
     @EnumSource(names = {"ENTREGADO", "CANCELADO"})
     public void estadosFinalesTrue(EstadoPedido estado) {
         assertTrue(estado.esFinal());
     }
     @ParameterizedTest(name = "{index}: {0} no es un estado final")
-    @DisplayName("Comprueba que los estados enviados no son finales")
+    @DisplayName("Comprueba los estados que no son finales")
     @EnumSource(mode = EXCLUDE, names = {"ENTREGADO", "CANCELADO"})
     public void estadosNoFinalesFalse(EstadoPedido estado) {
         assertFalse(estado.esFinal());

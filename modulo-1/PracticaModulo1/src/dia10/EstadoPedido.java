@@ -15,6 +15,9 @@ public enum EstadoPedido {
     public boolean esFinal() {
         return ENTREGADO == this || CANCELADO == this;
     }
+    public EstadoPedido siguiente() {
+        return values()[ordinal() + 1];
+    }
 
     public String getDescripcion() {
         return descripcion;
