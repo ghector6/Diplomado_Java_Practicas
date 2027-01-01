@@ -74,4 +74,23 @@ public class EstadoPedidoTest {
     public void lanzaExcepcion(EstadoPedido estado) {
         assertThrows(IllegalArgumentException.class, () -> estado.siguiente());
     }
+
+    @Test
+    @DisplayName("Comprueba Enviado y su ordinal")
+    public void compruebaEnviadoYSuOrdinal() {
+        assertAll(
+                () -> assertEquals(EstadoPedido.ENVIADO, EstadoPedido.valueOf("ENVIADO")),
+                () -> assertEquals(2, EstadoPedido.ENVIADO.ordinal())
+        );
+    }
+    @Test
+    @DisplayName("Comprueba que una constante que no existe aviente una excepcion")
+    public void compruebaExcepcionValorInexistente(){
+        assertThrows(IllegalArgumentException.class, () -> EstadoPedido.valueOf("PERDIDO"));
+    }
+    @Test
+    @DisplayName("Comprueba que una constante en diferente letter case falle")
+    public void compruebaExcepcionValorNoMatch(){
+        assertThrows(IllegalArgumentException.class, () -> EstadoPedido.valueOf("enviado"));
+    }
 }
