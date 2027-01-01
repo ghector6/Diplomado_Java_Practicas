@@ -16,6 +16,9 @@ public enum EstadoPedido {
         return ENTREGADO == this || CANCELADO == this;
     }
     public EstadoPedido siguiente() {
+        if(this.esFinal()) {
+            throw new IllegalArgumentException(this.name() + " es un estado final.");
+        }
         return values()[ordinal() + 1];
     }
 

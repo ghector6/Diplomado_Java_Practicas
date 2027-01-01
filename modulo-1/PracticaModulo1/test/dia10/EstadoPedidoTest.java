@@ -68,8 +68,8 @@ public class EstadoPedidoTest {
                 () -> assertEquals(EstadoPedido.ENTREGADO, EstadoPedido.ENVIADO.siguiente())
         );
     }
-    @ParameterizedTest
-    @DisplayName(("Comprueba que para los ultimos dos metodos no haya siguiente"))
+    @ParameterizedTest(name = "{index}: {0} es un estado final, no contiene siguiente")
+    @DisplayName(("Comprueba que para las dos constantes CANCELADO y ENTREGADO no haya siguiente"))
     @EnumSource(names = {"ENTREGADO", "CANCELADO"})
     public void lanzaExcepcion(EstadoPedido estado) {
         assertThrows(IllegalArgumentException.class, () -> estado.siguiente());
