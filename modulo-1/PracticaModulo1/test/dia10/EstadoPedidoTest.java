@@ -60,4 +60,12 @@ public class EstadoPedidoTest {
     public void estadosNoFinalesFalse(EstadoPedido estado) {
         assertFalse(estado.esFinal());
     }
+    @Test
+    @DisplayName("Regresa la siguiente constante del ENUM")
+    public void compruebaSiguienteConstante() {
+        assertAll(
+                () -> assertEquals(EstadoPedido.PREPARANDO, EstadoPedido.RECIBIDO.siguiente()),
+                () -> assertEquals(EstadoPedido.ENTREGADO, EstadoPedido.ENVIADO.siguiente())
+        );
+    }
 }
