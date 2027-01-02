@@ -87,9 +87,8 @@ public class EstadoPedidoTest {
     }
     @ParameterizedTest(name = "{index}: {0} no pertenece a la lista de estados")
     @DisplayName("Prueba estado inexistente o escrito diferente a la constante, arroja excepción")
-    @ValueSource(strings = {"PERDIDO","entregado" })
+    @ValueSource(strings = {"PERDIDO","enviado" })
     public void compruebaExcepcionEstadosErroneos(String estado){
         assertThrows(IllegalArgumentException.class, () -> EstadoPedido.valueOf(estado));
     }
-
 }
