@@ -4,6 +4,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.params.provider.EnumSource.Mode.EXCLUDE;
 
@@ -80,17 +82,14 @@ public class EstadoPedidoTest {
     public void compruebaEnviadoYSuOrdinal() {
         assertAll(
                 () -> assertEquals(EstadoPedido.ENVIADO, EstadoPedido.valueOf("ENVIADO")),
-                () -> assertEquals(2, EstadoPedido.ENVIADO.ordinal())
+                () -> assertEquals(2, EstadoPedido.valueOf("ENVIADO").ordinal())
         );
     }
-    @Test
-    @DisplayName("Comprueba que una constante que no existe aviente una excepcion")
-    public void compruebaExcepcionValorInexistente(){
-        assertThrows(IllegalArgumentException.class, () -> EstadoPedido.valueOf("PERDIDO"));
+    @ParameterizedTest(name = "{index}: {0} no pertenece a la lista de estados")
+    @DisplayName("Prueba estado inexistente o escrito diferente a la constante, arroja excepción")
+    @ValueSource(strings = {"PERDIDO","entregado" })
+    public void compruebaExcepcionEstadosErroneos(String estado){
+        assertThrows(IllegalArgumentException.class, () -> EstadoPedido.valueOf(estado));
     }
-    @Test
-    @DisplayName("Comprueba que una constante en diferente letter case falle")
-    public void compruebaExcepcionValorNoMatch(){
-        assertThrows(IllegalArgumentException.class, () -> EstadoPedido.valueOf("enviado"));
-    }
+
 }
